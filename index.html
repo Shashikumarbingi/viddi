@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Surprise</title>
+<style>
+    body {
+        font-family: 'Segoe Print';
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        margin: 0;
+        background: #ff99cc; /* Pink background */
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 2rem;
+        margin-bottom: 2rem;
+        color: white;
+    }
+
+    button {
+        font-size: 1.5rem;
+        padding: 10px 25px;
+        margin: 10px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+    }
+
+    #yesBtn {
+        background-color: #ff3366;
+        color: white;
+        box-shadow: 0 0 10px #ff3366;
+        animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+        0% { box-shadow: 0 0 5px #ff3366; }
+        100% { box-shadow: 0 0 20px #ff3366; }
+    }
+
+    #noBtn {
+        background-color: #fff;
+        color: #333;
+        position: absolute;
+    }
+</style>
+</head>
+<body>
+<h1>Vidisha, can you be my Valentine? 💖</h1>
+<div>
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+</div>
+
+<!-- Confetti library -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+<script>
+const yesBtn = document.getElementById('yesBtn');
+const noBtn = document.getElementById('noBtn');
+
+// Move No button around center
+noBtn.addEventListener('mouseover', function() {
+    const centerX = window.innerWidth / 2;
+    const centerY = window.innerHeight / 2;
+    const range = 100; // range around center
+
+    const x = centerX + (Math.random() * range * 2 - range) - noBtn.offsetWidth / 2;
+    const y = centerY + (Math.random() * range * 2 - range) - noBtn.offsetHeight / 2;
+
+    noBtn.style.left = x + 'px';
+    noBtn.style.top = y + 'px';
+});
+
+// Confetti for Yes button
+yesBtn.addEventListener('click', function() {
+    // Confetti burst
+    confetti({
+        particleCount: 150,
+        spread: 70,
+        origin: { y: 0.6 }
+    });
+
+    // Change Yes button text
+    yesBtn.textContent = '❤️ Yay!';
+});
+</script>
+</body>
+</html>
